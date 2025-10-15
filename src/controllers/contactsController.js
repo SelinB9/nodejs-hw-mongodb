@@ -1,4 +1,5 @@
 const { getAllContact,getContactById } = require('../services/contact.js');
+const createError = require('http-errors');
 
 
 // Tüm iletişimleri getiren controller (Adım 5)
@@ -23,12 +24,12 @@ async function getContactController(req, res) {
 
 // Tek ID ile iletişim getiren controller (Adım 6)
 async function getContactByIdController(req, res) {
-  try {
+
     const { contactId } = req.params;
     const contact = await getContactById(contactId);
 
     if (!contact) {
-      return res.status(404).json({ message: 'Contact not found' });
+     throw createError(404,'Contact not found');  
     }
 
     res.status(200).json({
@@ -36,13 +37,7 @@ async function getContactByIdController(req, res) {
       message: `Successfully found contact with id ${contactId}!`,
       data: contact
     });
-  } catch (error) {
-    res.status(500).json({
-      status: 500,
-      message: 'Contact not found',
-      error: error.message
-    });
-  }
+  
 }
 //!req: Express.js’de bir route handler’a gelen HTTP isteğini temsil eder.
 //!req.params: URL içindeki parametreleri tutan bir nesnedir.
