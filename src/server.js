@@ -2,8 +2,9 @@ const express = require("express");
 const cors = require("cors");
 const pino = require("pino-http");
 
- //controllerı import ettik   
-const { getContactController, getContactByIdController } = require('./controllers/contactsController');
+ const contactsRouter=require("./routers/contacts")// router import ettik
+const errorHandler = require("./middlewares/errorHandler");
+const notFoundHandler = require("./middlewares/notFoundHandler");
 
 
 function setupServer() {
@@ -14,21 +15,18 @@ function setupServer() {
   app.use(pino());
   app.use(express.json()); // JSON body parsing,POST/PUT gibi JSON body’leri parse etmek için
 
+  //tüm /contacts rotalarını yönlendir
+  app.use('/contacts', contactsRouter); // /contacts ile başlayan tüm işlemler contactsRouter içindeki routerlara yönlendirilecek. 
+ app.use(notFoundHandler); // 404 yakalayıcı (routerlardan sonra) burada yol(path) belirtilmiyor çünkü middleware tüm eşleşmeyen yollar için çalışmalı
+ app.use(errorHandler); // Genel hata yakalayıcı middleware(en sonda olmalı)
 
-  // GET /contacts route
-  app.get('/contacts', getContactController);
-
-  //GET/contacts/:id  route
-  app.get('/contacts/:contactId', getContactByIdController);
-
-
- // 404 handler
- app.use((req, res, next) => {
- res.status(404).json({ message: 'Not found' });
-
- });
-
-  return app;
+ 
+return app;
  
 }
-  module.exports = { setupServer };
+
+//todo /contacts artık sadece server.js’te tanımlanır.
+//todo routers/contacts.js içindeki yollar sadece alt path’leri içerir (/, /:id, vb.).
+//todo Bu sayede kodun yapısı modüler ve temiz olur ✅
+  
+module.exports = { setupServer };
