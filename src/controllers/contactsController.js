@@ -1,4 +1,4 @@
-const { getAllContact,getContactById } = require('../services/contact.js');
+const { getAllContact,getContactById,createContact,updateContact,deleteContact} = require('../services/contact.js');
 const createError = require('http-errors');
 
 
@@ -39,7 +39,66 @@ async function getContactByIdController(req, res) {
     });
   
 }
+async function createContactController(req, res) {
+  const { name, phoneNumber, email, isFavourite, contactType } = req.body;
+
+  //zorunlu alan kontrolü 
+  if (!name || !phoneNumber || !contactType) {
+    throw createError(400, 'Name, phone number, and contactType are required fields.');
+  }
+  //servisi çağırıcam db kaydını yapan yer.
+  const newContact = await createContact({
+    name,
+    phoneNumber,
+    email,
+    isFavourite,
+    contactType
+  });
+  res.status(201).json({
+    status: 201,
+    message: "Successfully created new contact!",
+    data: newContact,
+  });
+
+}
+
+async function updateContactController(req, res) {
+  console.log("🔵 updateContactController çalıştı!");
+
+  const updatecontactId = req.params.contactId;
+  const updateData = req.body;
+
+  console.log('contactId:', updatecontactId);
+  console.log('updateData:', updateData);
+  
+  //servis fonksiyonunu çağıralım
+  const updatedContact = await updateContact(updatecontactId, updateData);
+
+  if (!updatedContact) {
+    throw createError(404, 'Contact not found');
+  }
+  res.status(200).json({
+    status: 200,
+    message: "Successfully patched a contact!",//güncellenmiş contact verisi
+    data: updatedContact,
+  });
+}
+
+async function deleteContactController(req, res) {
+  const { contactId } = req.params;
+  const deletedContact = await deleteContact(contactId);
+
+  if (!deletedContact) {
+    throw createError(404, 'Contact not found');
+  }
+
+console.log("silinen dosya:", deletedContact);
+  res.status(204).send(); //204 No Content
+}
+
+
+
 //!req: Express.js’de bir route handler’a gelen HTTP isteğini temsil eder.
 //!req.params: URL içindeki parametreleri tutan bir nesnedir.
 
-module.exports = { getContactController , getContactByIdController};
+module.exports = { getContactController , getContactByIdController, createContactController,updateContactController,deleteContactController};

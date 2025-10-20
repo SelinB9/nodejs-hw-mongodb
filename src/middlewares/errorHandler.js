@@ -1,8 +1,11 @@
 function errorHandler(err, req, res, next) {
-    res.status(500).json({
-        status: 500,
-        message: 'something went wrong',
-        data: err.message || err,//hata nesnesinden alınan mesaj
+  const status = err.status || 500;//hata nesnesinden status alıyoruz, yoksa 500
+  const message = err.message || 'something went wrong';//hata nesnesinden mesaj alıyoruz, yoksa genel mesaj
+  
+    res.status(status).json({
+        status,
+        message,
+         data: err.data || null,//hata nesnesinden alınan mesaj
         
     });
 }

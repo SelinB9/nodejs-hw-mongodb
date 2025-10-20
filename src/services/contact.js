@@ -21,7 +21,30 @@ async function getContactById(contactId) {
         throw error;
     }
 }
-    
+// veri tablosuna yeni iletişim ekleyen fonksiyon
+async function createContact(data) {
+        const newContact = await Contact.create(data); //yeni iletişim oluşturur        
+        return newContact; //oluşan kaydı döndürür
+}
+
+//veri tabanına eklediğin iletişimi güncelleyen fonksiyom
+async function updateContact(contactId, data) {
+    console.log("updateContact çağrıldı. contactId:", contactId);
+    console.log("gelen data:", data);
+
+    try {
+        const updatedContact = await Contact.findByIdAndUpdate(contactId, data, { new: true });//id ile bulup günceller ve yeni halini döner new:true güncellenmiş kaydı geri döndürür.
+        return updatedContact; //güncellenen kaydı döndürür
+    } catch (error) {
+        console.error("Error updating contact:", error);  //hata varsa üst katmana yolla
+        throw error;
+    }
+}
+
+async function deleteContact(contactId) {
+    const deletedContact = await Contact.findByIdAndDelete(contactId); //id ile bulup siler
+    return deletedContact; //silinen kaydı döndürür.
+}
 
 
-module.exports = { getAllContact, getContactById };//fonksiyonları dışa açtık   
+module.exports = { getAllContact, getContactById , createContact,updateContact,deleteContact};//fonksiyonları dışa açtık   
