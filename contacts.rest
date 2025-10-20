@@ -1,0 +1,30 @@
+### Tüm kişileri listele
+GET http://localhost:3000/contacts
+
+
+### ID ile bir kişiyi getir
+GET http://localhost:3000/contacts/68f6003ee6eeabf772ffb7b9
+
+### Yeni bir kişi ekle
+POST http://localhost:3000/contacts
+Content-Type: application/json
+
+{
+  "name": "pelosu",
+  "email": "test@example.com",
+  "phoneNumber": "123456789",
+  "contactType": "work"
+}
+
+### Bir kişiyi güncelle
+PATCH http://localhost:3000/contacts/68f6003ee6eeabf772ffb7b9
+Content-Type: application/json
+
+{
+    "name": "selin GÜDE",
+    "phoneNumber": "987654321",
+    "contactType": "personal"
+}
+
+### Bir kişiyi sil
+DELETE http://localhost:3000/contacts/68f609d5e6eeabf772ffb7c2
