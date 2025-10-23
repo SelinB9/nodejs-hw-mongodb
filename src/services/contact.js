@@ -1,10 +1,41 @@
 const { Contact } = require("../db/Contact.js");//contact modelini dahil ettik db deki
 
 // Tüm iletişimleri çeken async fonksiyon
-async function getAllContact() {
+async function getAllContact(page=1,perPage=10,sortBy="name",sortOrder="asc",type,isFavourite) {
     try {
-        const contact = await Contact.find();//MongoDB den tüm kayıtları çek find ile
-        return contact;// fonk verilerini döndürür
+        //mongoDB sayfalama şu şekilde yapılır.skip() ve limit() kullanılır.skip kaç kayıt
+        // atlanacağını belirtir limit ise kaç kayıt çekileceğini belirtir.
+        const skip = (page - 1) * perPage;//kaç kayıt atlanacak
+        
+        //sıralama için sort objesi oluştur örnek {name:1} artan -1 azalan
+        const sortOption = {}; //boş sıralama objesi
+        sortOption[sortBy] = sortOrder === "asc" ? 1 : -1; //ternary kullandın selin kolay anlarsın aslında
+        console.log("🔹 Sıralama opsiyonu:", sortOption);
+
+        //filtreleme için filtre objesi oluştur
+        const filter = {}; //boş filtre objesi
+        if (type) filter.contactType = type; //type varsa filtre objesine ekle
+        if (isFavourite !== undefined) filter.isFavourite = isFavourite === "true"; //isFavourite varsa filtre objesine ekle
+        
+        
+        const [contacts, totalItems] = await Promise.all([        //.filter() = javascript dizisi metodudur. MongoDb sorgusuna uygulanmaz.mongoDB'nin find metoduna filter objesini paremetre olarak vermek uygundur fyı.
+           Contact.find(filter).sort(sortOption).skip(skip).limit(perPage),  //MongoDB den tüm kayıtları çek find ile. //select.name sadece name alanı gelir mongodb den kaldır onu tüm veriler  gelir.filtreleme ekledikten sonra select name i de kaldırdık tabiki tüm veriler gelsin diye fyı.
+            Contact.countDocuments(filter)// toplam sayıyı filtreye göre alıyoruz.
+        ]);
+        
+        const totalPages= Math.ceil(totalItems / perPage);//toplam sayfa sayısı hesapla
+        
+        return{     // fonk verilerini döndürür
+        data: contacts,
+            page,
+            perPage,
+            totalItems,
+            totalPages,
+            hasPreviousPage: page > 1,
+            hasNextPage: page < totalPages,
+            sortBy,
+            sortOrder
+        };
     } catch (error) {
         console.error("Error fetching contacts:", error);//hata varsa üst katmana yolla
         throw error;
