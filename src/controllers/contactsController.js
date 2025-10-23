@@ -2,10 +2,18 @@ const { getAllContact,getContactById,createContact,updateContact,deleteContact} 
 const createError = require('http-errors');
 
 
-// Tüm iletişimleri getiren controller (Adım 5)
+// Tüm iletişimleri getiren controller 
 async function getContactController(req, res) {
   try {
-    const contacts = await getAllContact(); // servis çağrısı
+    const page=parseInt(req.query.page) || 1; // sayfa numarasını sorgu parametrelerinden al, yoksa 1 //!parseInt JS'de string olan bir değeri tam sayıya çeviren bir fonk. query'ler her zaman string gelir ondan kullanıyoruz pagination da
+    const perPage=parseInt(req.query.perPage) || 10; // sayfa başına kayıt sayısını sorgu parametrelerinden al, yoksa 10
+    const sortBy=req.query.sortBy || "name"; // sıralama alanı, yoksa "name"
+    const sortOrder = req.query.sortOrder || "asc"; // sıralama düzeni, yoksa "asc"
+    const type = req.query.type;
+    const isFavourite = req.query.isFavourite;
+
+    const contacts = await getAllContact(page,perPage,sortBy,sortOrder,type,isFavourite); // servis çağrısı >parametreleri ekledik servisten sayfalanmış veriyi al oldu.
+console.log("📦 Gelen query:", req.query);
 
     res.status(200).json({
       status: 200,
@@ -22,7 +30,7 @@ async function getContactController(req, res) {
 }
 
 
-// Tek ID ile iletişim getiren controller (Adım 6)
+// Tek ID ile iletişim getiren controller 
 async function getContactByIdController(req, res) {
 
     const { contactId } = req.params;
