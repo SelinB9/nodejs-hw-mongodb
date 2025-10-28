@@ -1,22 +1,40 @@
 ### Tüm kişileri listele
 GET http://localhost:3000/contacts?type=personal&isFavourite=true
 
-
+###authenticate middleware ile geçerli acces token ile contact rotalarına erişilebilirliğine bakmak
+GET http://localhost:3000/contacts
+Authorization: Bearer d4c6f2b1-ddc8-4d11-8c0a-fffd9a3178ae
 
 ### ID ile bir kişiyi getir
-GET http://localhost:3000/contacts/68f5289ed16baf72ab7d5cc7
+GET http://localhost:3000/contacts/6900d12d1a1a0c785ec54326
+Authorization: Bearer d7a1f08f-db91-4705-9034-0b855507de84
+Content-Type: application/json
 
 ### Yeni bir kişi ekle
 POST http://localhost:3000/contacts
+Authorization: Bearer d4c6f2b1-ddc8-4d11-8c0a-fffd9a3178ae
 Content-Type: application/json
 
 {
-  "name": "ayşenur akpınar",
-  "email": "test@exam4ple.com",
-  "phoneNumber": "123456789",
-  "contactType": "personal",
-  "isFavourite": true
+  "name": "Esma akpınar",
+    "email": "selin@example.com",
+   "phoneNumber": "1234567890",
+  "contactType": "personal"
 }
+
+
+### post auth/login refresh logout register işlemleri yap
+
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "name": "Esma akpınar",
+    "email": "selin@example.com",
+    "password":"123456"
+}
+
+
 
 ### Bir kişiyi güncelle
 PATCH http://localhost:3000/contacts/68f5289ed16baf72ab7d5cca
@@ -35,9 +53,16 @@ DELETE http://localhost:3000/contacts/68f5289ed16baf72ab7d5cc7
 
 
 
-
 //GET http://localhost:3000/contacts?sortBy=name&sortOrder=asc (sıralama)
 //GET http://localhost:3000/contacts?page=2&perPage=10   (sayfalama)
 //GET http://localhost:3000/contacts?type=personal&isFavourite=true   (filtreleme)
 //GET http://localhost:3000/contacts?type=work&isFavourite=true 
 //GET http://localhost:3000/contacts?type=filtrelemek-istediğin-değer&isFavourite=true 
+
+//POST http://localhost:3000/auth/register (kayıt)
+//POST http://localhost:3000/auth/logiN  (giriş oturum session)
+//POST http://localhost:3000/auth/refresh (refresh)
+//POST http://localhost:3000/auth/logout (logout)
+
+//GET http://localhost:3000/contacts //Authorization:Bearer <access Token> (amaç sadece login olan kullanıcının userId si ile eşleşen kontaklar listelemek.)
+//GET http://localhost:3000/contacts/contactId   //AUTHORİZATİON EKİ OLSUN YİNE (Amaç:sadece userId eşleşiyorsa veri döndürmek yoksa 404 alırız.)

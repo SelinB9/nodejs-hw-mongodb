@@ -5,6 +5,8 @@ const createError = require('http-errors');
 // Tüm iletişimleri getiren controller 
 async function getContactController(req, res) {
   try {
+    const userId = req.user._id; // 🔹 kullanıcının id'si
+
     const page=parseInt(req.query.page) || 1; // sayfa numarasını sorgu parametrelerinden al, yoksa 1 //!parseInt JS'de string olan bir değeri tam sayıya çeviren bir fonk. query'ler her zaman string gelir ondan kullanıyoruz pagination da
     const perPage=parseInt(req.query.perPage) || 10; // sayfa başına kayıt sayısını sorgu parametrelerinden al, yoksa 10
     const sortBy=req.query.sortBy || "name"; // sıralama alanı, yoksa "name"
@@ -12,7 +14,7 @@ async function getContactController(req, res) {
     const type = req.query.type;
     const isFavourite = req.query.isFavourite;
 
-    const contacts = await getAllContact(page,perPage,sortBy,sortOrder,type,isFavourite); // servis çağrısı >parametreleri ekledik servisten sayfalanmış veriyi al oldu.
+    const contacts = await getAllContact(req.user._id,page,perPage,sortBy,sortOrder,type,isFavourite,userId); // servis çağrısı >parametreleri ekledik servisten sayfalanmış veriyi al oldu.
 console.log("📦 Gelen query:", req.query);
 
     res.status(200).json({
@@ -34,7 +36,7 @@ console.log("📦 Gelen query:", req.query);
 async function getContactByIdController(req, res) {
 
     const { contactId } = req.params;
-    const contact = await getContactById(contactId);
+    const contact = await getContactById(contactId,req.user._id);
 
     if (!contact) {
      throw createError(404,'Contact not found');  
@@ -54,6 +56,10 @@ async function createContactController(req, res) {
   if (!name || !phoneNumber || !contactType) {
     throw createError(400, 'Name, phone number, and contactType are required fields.');
   }
+
+  const userId = req.user._id; //! 🔹 token'dan gelen giriş yapmış kullanıcı
+
+
   //servisi çağırıcam db kaydını yapan yer.
   const newContact = await createContact({
     name,
@@ -61,7 +67,9 @@ async function createContactController(req, res) {
     email,
     isFavourite,
     contactType
-  });
+  },
+    userId // 🔹 servise ikinci parametre olarak gönderiyoruz
+  );
   res.status(201).json({
     status: 201,
     message: "Successfully created new contact!",
@@ -80,7 +88,7 @@ async function updateContactController(req, res) {
   console.log('updateData:', updateData);
   
   //servis fonksiyonunu çağıralım
-  const updatedContact = await updateContact(updatecontactId, updateData);
+  const updatedContact = await updateContact(updatecontactId, updateData,req.user._id);
 
   if (!updatedContact) {
     throw createError(404, 'Contact not found');
@@ -94,7 +102,7 @@ async function updateContactController(req, res) {
 
 async function deleteContactController(req, res) {
   const { contactId } = req.params;
-  const deletedContact = await deleteContact(contactId);
+  const deletedContact = await deleteContact(contactId,req.user._id);
 
   if (!deletedContact) {
     throw createError(404, 'Contact not found');
@@ -109,4 +117,7 @@ console.log("silinen dosya:", deletedContact);
 //!req: Express.js’de bir route handler’a gelen HTTP isteğini temsil eder.
 //!req.params: URL içindeki parametreleri tutan bir nesnedir.
 
+//userId olayı: createContactController	userId alanı	Kayıt hangi kullanıcıya ait belli olsun diye
+//getContactController	userId filtresi	Sadece kendi contact’larını görsün
+//getContactById / updateContact / deleteContact	userId filtresi	Başkasının verisini silemesin / göremesin
 module.exports = { getContactController , getContactByIdController, createContactController,updateContactController,deleteContactController};

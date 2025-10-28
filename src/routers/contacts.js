@@ -9,6 +9,9 @@ const ctrlWrapper=require("../utils/ctrlWrapper")
 const {createContactSchema, updateContactSchema}=require("../validation/contactsSchemas")
 const  validateBody  = require("../middlewares/validateBody")
 const isValidId = require("../middlewares/isValidId");
+const { authenticate } = require('../middlewares/authenticate');
+
+router.use(authenticate);//bu middleware tüm contact rotaları için geçerli idler dahil en başa yazdım ondan
 
 // GET /contacts route
   router.get('/', getContactController);
