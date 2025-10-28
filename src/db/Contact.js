@@ -1,5 +1,7 @@
+const { required } = require('joi');
 const mongoose = require('mongoose');//mongoose mongodb ile kolayca çalışmamızı sağlayan kütüphane
 // shema kullanarak alanlar ve kurallar tanımlanır 
+const { Schema } = mongoose; 
 const contactshema = new mongoose.Schema({
     name: {
         type: String,
@@ -23,6 +25,11 @@ const contactshema = new mongoose.Schema({
         default: 'personal',
         required: true,
     },
+    userId: {    //!userId eklememizdeki amaç her contactın hangi kullanıcıya ait olduğunu saklamak. kimin erişme yetkisi olduğunu bulmak için
+        type: Schema.Types.ObjectId,  //referans tipi //shea değişkeni
+        ref: "User", //hangi koleksiyona ait olduğunu belirt
+        required:true  // her contact mutlaka bir kullanıcıya ait olmalı
+    }
 },
     
     { timestamps: true });//oluşturulma ve güncellenme zamanlarını otomatik ekler

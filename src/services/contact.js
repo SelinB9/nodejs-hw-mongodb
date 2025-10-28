@@ -1,7 +1,9 @@
+const { default: mongoose } = require("mongoose");
 const { Contact } = require("../db/Contact.js");//contact modelini dahil ettik db deki
+const { Types } = require("mongoose");
 
 // Tüm iletişimleri çeken async fonksiyon
-async function getAllContact(page=1,perPage=10,sortBy="name",sortOrder="asc",type,isFavourite) {
+async function getAllContact(userId,page=1,perPage=10,sortBy="name",sortOrder="asc",type,isFavourite) {
     try {
         //mongoDB sayfalama şu şekilde yapılır.skip() ve limit() kullanılır.skip kaç kayıt
         // atlanacağını belirtir limit ise kaç kayıt çekileceğini belirtir.
@@ -13,7 +15,7 @@ async function getAllContact(page=1,perPage=10,sortBy="name",sortOrder="asc",typ
         console.log("🔹 Sıralama opsiyonu:", sortOption);
 
         //filtreleme için filtre objesi oluştur
-        const filter = {}; //boş filtre objesi
+        const filter = {userId}; //boş filtre objesi //FİLTREYE USERID EKLEDİK
         if (type) filter.contactType = type; //type varsa filtre objesine ekle
         if (isFavourite !== undefined) filter.isFavourite = isFavourite === "true"; //isFavourite varsa filtre objesine ekle
         
@@ -43,28 +45,28 @@ async function getAllContact(page=1,perPage=10,sortBy="name",sortOrder="asc",typ
 }
 
 //ID ile tek bir iletişim çeken async fonksiyon
-async function getContactById(contactId) {
+async function getContactById(contactId,userId) {
     try {
-        const contact = await Contact.findById(contactId);//MongoDB den id ile tek kayıt çek
-        return contact;// fonk verilerini döndürür bulmazsa null döner
+        const contact = await Contact.findOne({ _id: new mongoose.Types.ObjectId(contactId), userId: new mongoose.Types.ObjectId(userId) });//MongoDB den id ile tek kayıt çek
+        return contact;// fonk verilerinibulursan  döndürür bulmazsa null döner
     } catch (error) {
         console.error("Error fetching contact by ID:", error);  //hata varsa üst katmana yolla
         throw error;
     }
 }
 // veri tablosuna yeni iletişim ekleyen fonksiyon
-async function createContact(data) {
-        const newContact = await Contact.create(data); //yeni iletişim oluşturur        
+async function createContact(data,userId) {
+    const newContact = await Contact.create({ ...data, userId }); //yeni iletişim oluşturur        
         return newContact; //oluşan kaydı döndürür
 }
 
 //veri tabanına eklediğin iletişimi güncelleyen fonksiyom
-async function updateContact(contactId, data) {
+async function updateContact(contactId, data,userId) {
     console.log("updateContact çağrıldı. contactId:", contactId);
     console.log("gelen data:", data);
 
     try {
-        const updatedContact = await Contact.findByIdAndUpdate(contactId, data, { new: true });//id ile bulup günceller ve yeni halini döner new:true güncellenmiş kaydı geri döndürür.
+        const updatedContact = await Contact.findOneAndUpdate( { _id: new Types.ObjectId(contactId), userId: new Types.ObjectId(userId) }, data, { new: true });//id ile bulup günceller ve yeni halini döner new:true güncellenmiş kaydı geri döndürür.
         return updatedContact; //güncellenen kaydı döndürür
     } catch (error) {
         console.error("Error updating contact:", error);  //hata varsa üst katmana yolla
@@ -72,8 +74,8 @@ async function updateContact(contactId, data) {
     }
 }
 
-async function deleteContact(contactId) {
-    const deletedContact = await Contact.findByIdAndDelete(contactId); //id ile bulup siler
+async function deleteContact(contactId,userId) {
+    const deletedContact = await Contact.findOneAndDelete({ _id: new Types.ObjectId(contactId), userId: new Types.ObjectId(userId) }); //id ile bulup siler
     return deletedContact; //silinen kaydı döndürür.
 }
 
