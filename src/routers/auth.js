@@ -1,7 +1,12 @@
 const express = require('express');
 const { registerUserController,loginUserController,refreshSessionController,logoutUserController} = require('../controllers/authController.js');
+const {sendResetEmailController}=require("../controllers/authController.js")
 
 const router = express.Router(); //node.js express projelerinde routerları yani URL leri düzenli hale getirmek için kullanılır.
+const  validateBody  = require("../middlewares/validateBody.js");
+const { emailSchema } = require("../validation/emailSchemas.js");
+
+
 
 // Kayıt route'u
 router.post('/register', registerUserController);
@@ -14,5 +19,8 @@ router.post('/refresh', refreshSessionController);
 
 //logout route'u
 router.post('/logout', logoutUserController);
+
+// POST /auth/send-reset-email
+router.post("/send-reset-email", validateBody(emailSchema), sendResetEmailController);
 
 module.exports = router;

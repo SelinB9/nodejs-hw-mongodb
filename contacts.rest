@@ -29,11 +29,19 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-  "name": "Esma akpınar",
-    "email": "selin@example.com",
+  "name": "Selocanke",
+    "email": "selin@bekar.com",
     "password":"123456"
 }
 
+
+### POST auth/send-reset-email E-MAİL SIFIRLAMA
+POST http://localhost:3000/auth/send-reset-email
+Content-Type: application/json
+
+{
+  "email":"selin@bekar.com"
+}
 
 
 ### Bir kişiyi güncelle

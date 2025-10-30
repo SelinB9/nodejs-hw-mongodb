@@ -1,5 +1,7 @@
-const { registerUser,loginUser,refreshSession,logoutUser} = require('../services/auth.js');
+const { registerUser, loginUser, refreshSession, logoutUser } = require('../services/auth.js');
+const { sendResetEmailService } = require("../services/emailService.js");
 const createError = require('http-errors');
+const { User } = require("../db/User.js");
 
 async function registerUserController(req, res, next) {
     try {
@@ -72,4 +74,29 @@ async function logoutUserController(req, res, next) {
 }
 
 
-module.exports = {registerUserController,loginUserController,refreshSessionController,logoutUserController};
+async function sendResetEmailController(req, res, next) {//!AMAÇ: şifre sıfırlama epostası göndermek
+    try {
+        const { email } = req.body;
+        //1 kullanıcı varmı kontrol edelim
+        const user = await User.findOne({ email });
+        if (!user) {
+            throw createError(404, "User Not found!");
+        }
+        //servis fonk. çağır yani (e posta gönder)
+        await sendResetEmailService(email);
+        //başarılı yanıt döndürelim
+        res.status(200).json({
+            status: 200,
+            message: "reset password email has been succesfully sent",
+            data: {},
+        });
+    } catch (error) {
+        next(error);
+        
+    }
+    
+}
+
+module.exports = {
+    registerUserController, loginUserController, refreshSessionController,
+    logoutUserController,sendResetEmailController};
