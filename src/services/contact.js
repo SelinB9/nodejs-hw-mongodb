@@ -47,7 +47,7 @@ async function getAllContact(userId,page=1,perPage=10,sortBy="name",sortOrder="a
 //ID ile tek bir iletişim çeken async fonksiyon
 async function getContactById(contactId,userId) {
     try {
-        const contact = await Contact.findOne({ _id: new mongoose.Types.ObjectId(contactId), userId: new mongoose.Types.ObjectId(userId) });//MongoDB den id ile tek kayıt çek
+        const contact = await Contact.findOne({ _id: contactId, userId: userId });//MongoDB den id ile tek kayıt çek
         return contact;// fonk verilerinibulursan  döndürür bulmazsa null döner
     } catch (error) {
         console.error("Error fetching contact by ID:", error);  //hata varsa üst katmana yolla

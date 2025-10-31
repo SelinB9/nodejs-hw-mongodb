@@ -14,7 +14,7 @@ async function getContactController(req, res) {
     const type = req.query.type;
     const isFavourite = req.query.isFavourite;
 
-    const contacts = await getAllContact(req.user._id,page,perPage,sortBy,sortOrder,type,isFavourite,userId); // servis çağrısı >parametreleri ekledik servisten sayfalanmış veriyi al oldu.
+    const contacts = await getAllContact(userId,page,perPage,sortBy,sortOrder,type,isFavourite); // servis çağrısı >parametreleri ekledik servisten sayfalanmış veriyi al oldu.
 console.log("📦 Gelen query:", req.query);
 
     res.status(200).json({
@@ -83,12 +83,13 @@ async function updateContactController(req, res) {
 
   const updatecontactId = req.params.contactId;
   const updateData = req.body;
+  const userId = req.user._id;
 
   console.log('contactId:', updatecontactId);
   console.log('updateData:', updateData);
   
   //servis fonksiyonunu çağıralım
-  const updatedContact = await updateContact(updatecontactId, updateData,req.user._id);
+  const updatedContact = await updateContact(updatecontactId, updateData,userId);
 
   if (!updatedContact) {
     throw createError(404, 'Contact not found');

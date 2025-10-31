@@ -2,8 +2,9 @@
 GET http://localhost:3000/contacts?type=personal&isFavourite=true
 
 ###authenticate middleware ile geçerli acces token ile contact rotalarına erişilebilirliğine bakmak
-GET http://localhost:3000/contacts
-Authorization: Bearer d4c6f2b1-ddc8-4d11-8c0a-fffd9a3178ae
+GET http://localhost:3000/contacts/68fc7b16303956e9fddc5c36
+Authorization: Bearer 4703265d-7af4-4da8-84ad-d5a4d7d618ec
+
 
 ### ID ile bir kişiyi getir
 GET http://localhost:3000/contacts/6900d12d1a1a0c785ec54326
@@ -25,14 +26,10 @@ Content-Type: application/json
 
 ### post auth/login refresh logout register işlemleri yap
 
-POST http://localhost:3000/auth/login
+POST http://localhost:3000/auth/send-reset-email
 Content-Type: application/json
 
-{
-  "name": "Esma akpınar",
-    "email": "selin@example.com",
-    "password":"123456"
-}
+
 
 
 
