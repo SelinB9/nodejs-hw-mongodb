@@ -3,21 +3,21 @@ GET http://localhost:3000/contacts?type=personal&isFavourite=true
 
 ###authenticate middleware ile geçerli acces token ile contact rotalarına erişilebilirliğine bakmak
 GET http://localhost:3000/contacts
-Authorization: Bearer d4c6f2b1-ddc8-4d11-8c0a-fffd9a3178ae
+Authorization: Bearer 30039e3d-e4eb-44bd-9f96-982685ddf02f
 
 ### ID ile bir kişiyi getir
-GET http://localhost:3000/contacts/6900d12d1a1a0c785ec54326
-Authorization: Bearer d7a1f08f-db91-4705-9034-0b855507de84
+GET http://localhost:3000/contacts/6909f285c5ef7469cacbd3fb
+Authorization: Bearer 0708463e-46f9-4a0e-9d4b-3998162452ad
 Content-Type: application/json
 
 ### Yeni bir kişi ekle
 POST http://localhost:3000/contacts
-Authorization: Bearer d4c6f2b1-ddc8-4d11-8c0a-fffd9a3178ae
+Authorization: Bearer 0708463e-46f9-4a0e-9d4b-3998162452ad
 Content-Type: application/json
 
 {
-  "name": "Esma akpınar",
-    "email": "selin@example.com",
+  "name": "ayşe akpınar",
+    "email": "selinayşe@example.com",
    "phoneNumber": "1234567890",
   "contactType": "personal"
 }
