@@ -1,0 +1,28 @@
+openapi: 3.1.0
+info:
+  version: 1.0.0
+  title: <uygulamanızın adı>
+  license:
+    name: Apache 2.0
+    url: <http://www.apache.org/licenses/LICENSE-2.0.html>
+  description: >
+    <uygulamanızın açıklaması>
+tags:
+  # kullanacağınız etiketler
+servers:
+  - url: <http://localhost:3000>
+  - url: #yayınlanmış siteye bağlantı
+paths:
+  # burada uç noktaların bağlantıları olacak
+/contacts/{contactId}: $ref:../swagger/path/contacts/{id}/get.yaml
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+#npm run preview-docs komutunu çalıştırarak yaptığınız değişiklikleri görebilirsiniz
+#docs/openapi.yaml dosyan ana tanım dosyasıdır.tüm endpoint’ler burada listelenir, ama detayları ayrı YAML dosyalarına bölünür.
+#Bu yüzden paths: kısmı içinde bağlantılar olur (örk /contacts: $ref: ../swagger/paths/contacts/get.yaml)
+#$ref anahtar kelimesi YAML veya JSON’da “buradaki içeriği başka dosyadan getir” demektir.
+# ../ buda bi üst klasöre çık demek. doc'a çıkmış oluyosun,doc nerde ana dizinde.

@@ -1,0 +1,33 @@
+tags: -Contacts
+summary: Get contact by id
+operationId: getContactById
+description: Retrieve a single contact by its unique ID.(Tek bir kişiyi benzersiz kimliğine göre alın.)
+security: -bearerAuth:[]
+parameter:
+  -name: contactId
+  in: path
+  required: true
+  description: The ID of the contact to retrieve.(Alınacak kişinin kimliği.)
+  schema: type:string
+responses:
+"200":
+  description: Contact found succesfully.
+  content:
+    application/json:
+      schema:
+        $ref: ../../../components.contact.yaml
+"404":
+  description:
+    Contact not found.
+
+    #GET /contacts/:contactId rotası için belgeleri ilgili dosyaya ekleyin. İçeriğinde şunlar olmalıdır:
+#1)tags — Bu uç noktanın ait olduğu etiket (örneğin, Contacts).uç nokta ne yani endpoint,endpoint ne apı url'i ,apı urlleri ne get.post.push... Contacts ne apının http yolu rotası
+#2)summary — uç noktanın kısa açıklaması
+#3)operationId — benzersiz işlem kimliği
+#4)description — daha ayrıntılı açıklama
+#5)security — Bearer token ile kimlik doğrulaması kullandığımızı belirtin
+#6)parameters — istek parametreleri (bu uç nokta için yol parametresi :contactId)
+#7)responses — yanıt seçenekleri
+#200 Başarılı yanıt.
+#404 Bulunamadı yanıtı.
+#Bu uç noktaya bağlantıyı ./docs/openapi.yaml dosyasına ekleyin.
