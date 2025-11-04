@@ -29,7 +29,11 @@ const contactshema = new mongoose.Schema({
         type: Schema.Types.ObjectId,  //referans tipi //shea değişkeni
         ref: "User", //hangi koleksiyona ait olduğunu belirt
         required:true  // her contact mutlaka bir kullanıcıya ait olmalı
-    }
+    },
+    photo: {    //her contact için foto url si saklmamı sağlar ondanda string yani
+        type: String,
+        default:null,
+    },
 },
     
     { timestamps: true });//oluşturulma ve güncellenme zamanlarını otomatik ekler

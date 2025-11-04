@@ -35,13 +35,38 @@ Content-Type: application/json
 }
 
 
-### POST auth/send-reset-email E-MAİL SIFIRLAMA
+### POST auth/send-reset-email E-MAİL göndermeşife sıfırlama için 
 POST http://localhost:3000/auth/send-reset-email
 Content-Type: application/json
 
 {
-  "email":"selin@bekar.com"
+  "email":"songul@example.com"
 }
+
+###POST auth/send-reset-password //ŞİfRE SIFIRLAMA
+POST http://localhost:3000/auth/send-reset-password
+Content-Type: application/json
+
+{
+  "token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNvbmd1bEBleGFtcGxlLmNvbSIsImlhdCI6MTc2MTkzNjE5NywiZXhwIjoxNzYxOTM2NDk3fQ.kofwmtwImlDqyw0J5pg6WSi6QMs60nh4icCWym9EFgA",
+  "password":"123456789"
+}
+
+###foto yükleme işlemi //json body formatında değil form data formatında veri eklicen
+POST http://localhost:3000/contacts
+Content-Type: multipart/form-data
+Authorization: Bearer {1f411877-2618-4940-84b4-405581c87909}
+
+name=Selocanke
+email=selin@bekar.com
+phoneNumber=05352568545
+contactType=friend
+photo= rest client bunu desteklemiyo thunder clientten test etçem
+
+###foto güncellee işlemi
+PATCH http://localhost:3000/contacts
+Content-Type: multipart/form-data
+
 
 
 ### Bir kişiyi güncelle

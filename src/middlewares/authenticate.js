@@ -3,6 +3,7 @@ const { Session } = require('../db/Session.js');
 const { User } = require('../db/User.js');
 
 async function authenticate(req, res, next) {
+    
     try {
         // authorization başlığını al headerını yani
         const authHeader = req.headers.authorization;

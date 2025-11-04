@@ -1,5 +1,6 @@
 const { registerUser, loginUser, refreshSession, logoutUser } = require('../services/auth.js');
 const { sendResetEmailService } = require("../services/emailService.js");
+const { sendResetPasswordService } = require("../services/passwordService.js");
 const createError = require('http-errors');
 const { User } = require("../db/User.js");
 
@@ -97,6 +98,19 @@ async function sendResetEmailController(req, res, next) {//!AMAÇ: şifre sıfı
     
 }
 
+async function sendResetPasswordController(req, res, next) {
+    try {
+        const { token, password } = req.body;
+        await sendResetPasswordService({ token, password });
+        res.status(200).json({
+            status: 200,
+            message: "Password has been seccesfully reset",
+            data: {},
+        });
+    } catch (error) {
+        next(error);  //“Ben bu isteği normal şekilde sonuçlandıramadım, hata oluştu.Bu hatayı merkezi hata yakalayıcıya (error handler) gönder.”
+    }
+}
 module.exports = {
     registerUserController, loginUserController, refreshSessionController,
-    logoutUserController,sendResetEmailController};
+    logoutUserController,sendResetEmailController,sendResetPasswordController};

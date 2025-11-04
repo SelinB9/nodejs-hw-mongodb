@@ -56,17 +56,17 @@ async function getContactById(contactId,userId) {
 }
 // veri tablosuna yeni iletişim ekleyen fonksiyon
 async function createContact(data,userId) {
-    const newContact = await Contact.create({ ...data, userId }); //yeni iletişim oluşturur        
+    const newContact = await Contact.create({ ...data, userId: new Types.ObjectId(userId), }); //yeni iletişim oluşturur        
         return newContact; //oluşan kaydı döndürür
 }
 
 //veri tabanına eklediğin iletişimi güncelleyen fonksiyom
-async function updateContact(contactId, data,userId) {
+async function updateContact(contactId, data, userId) {
     console.log("updateContact çağrıldı. contactId:", contactId);
     console.log("gelen data:", data);
 
     try {
-        const updatedContact = await Contact.findOneAndUpdate( { _id: new Types.ObjectId(contactId), userId: new Types.ObjectId(userId) }, data, { new: true });//id ile bulup günceller ve yeni halini döner new:true güncellenmiş kaydı geri döndürür.
+        const updatedContact = await Contact.findOneAndUpdate({ _id: contactId, userId: userId }, data, { new: true });//id ile bulup günceller ve yeni halini döner new:true güncellenmiş kaydı geri döndürür.
         return updatedContact; //güncellenen kaydı döndürür
     } catch (error) {
         console.error("Error updating contact:", error);  //hata varsa üst katmana yolla

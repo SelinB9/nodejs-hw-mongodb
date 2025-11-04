@@ -21,6 +21,7 @@ async function sendResetEmailService(email) {
         const token = jwt.sign({ email }, JWT_SECRET, { expiresIn: "5m" });
         //şifre sıfırlama linkini oluşturalım
         const resetLink = `${APP_DOMAIN}/reset-password?token=${token}`;
+        console.log("✅ RESET TOKEN:", token);
         
         //nodemailer transporter oluştur    (transporter nodemailer kütüphanesinde eposta gönderimini gerçekten yapan nesnedir)
         //bu satırlar şunu sağlar:Brevo’nun SMTP sunucusuna şu kullanıcı adı ve şifreyle bağlan, artık mail gönderebilirim.”

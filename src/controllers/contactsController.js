@@ -1,6 +1,6 @@
 const { getAllContact,getContactById,createContact,updateContact,deleteContact} = require('../services/contact.js');
 const createError = require('http-errors');
-
+const { uploadToCloudinary } = require("../services/uploadPhotoService.js");
 
 // Tüm iletişimleri getiren controller 
 async function getContactController(req, res) {
@@ -49,44 +49,77 @@ async function getContactByIdController(req, res) {
     });
   
 }
-async function createContactController(req, res) {
-  const { name, phoneNumber, email, isFavourite, contactType } = req.body;
+async function createContactController(req, res,next) {
+  try {
+    const { name, phoneNumber, email, isFavourite, contactType } = req.body;
 
-  //zorunlu alan kontrolü 
-  if (!name || !phoneNumber || !contactType) {
-    throw createError(400, 'Name, phone number, and contactType are required fields.');
-  }
+    //zorunlu alan kontrolü 
+    if (!name || !phoneNumber || !contactType) {
+      throw createError(400, 'Name, phone number, and contactType are required fields.');
+    }
 
-  const userId = req.user._id; //! 🔹 token'dan gelen giriş yapmış kullanıcı
-
-
-  //servisi çağırıcam db kaydını yapan yer.
-  const newContact = await createContact({
-    name,
-    phoneNumber,
-    email,
-    isFavourite,
-    contactType
-  },
-    userId // 🔹 servise ikinci parametre olarak gönderiyoruz
-  );
-  res.status(201).json({
-    status: 201,
-    message: "Successfully created new contact!",
-    data: newContact,
-  });
-
+    // Boolean alanı dönüştür
+if (isFavourite) {
+  isFavourite = isFavourite === 'true';
 }
+    // FOTOĞRAF yüklenmiş mi bakalım
+    let photoUrl = null;
+    if (req.file) {
+      try {
+        photoUrl = await uploadToCloudinary(req.file.path);//path önemli
+      } catch (err) {
+        console.error("Cloudinary upload failed:", err);
+        throw createError(500, "Failed to upload photo.");
+      }
+    }
+
+    const userId = req.user._id; //! 🔹 token'dan gelen giriş yapmış kullanıcı
+
+    //servisi çağırıcam db kaydını yapan yer.
+    const newContact = await createContact({
+      name,
+      phoneNumber,
+      email,
+      isFavourite,//artık boolean
+      contactType,
+      photo: photoUrl,//dahil ettik
+    },
+      userId // 🔹 servise ikinci parametre olarak gönderiyoruz userId yi
+    );
+    res.status(201).json({
+      status: 201,
+      message: "Successfully created new contact!",
+      data: newContact,
+    });
+  } catch (error) {
+    next(error); // global error middleware'e gönder
+  }
+}
+
 
 async function updateContactController(req, res) {
   console.log("🔵 updateContactController çalıştı!");
 
   const updatecontactId = req.params.contactId;
   const updateData = req.body;
-
-  console.log('contactId:', updatecontactId);
-  console.log('updateData:', updateData);
   
+    // Fotoğraf varsa upload et
+   let photoUrl = null;
+if (req.file) {
+  try {
+    photoUrl = await uploadToCloudinary(req.file.path);
+    updateData.photo = photoUrl; //photoUrl cloudinary den gelir updateData içine eklemezsen güncellenen veriye foto eklenmez!
+  } catch (err) {
+    console.error("Cloudinary upload failed:", err);
+    throw createError(500, "Failed to upload photo.");
+  }
+  }
+  
+// Boolean alanı dönüştür
+if (updateData.isFavourite) {
+  updateData.isFavourite = updateData.isFavourite === 'true';
+}
+
   //servis fonksiyonunu çağıralım
   const updatedContact = await updateContact(updatecontactId, updateData,req.user._id);
 
