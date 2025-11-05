@@ -2,6 +2,13 @@ const express = require("express");
 const cors = require("cors");
 const pino = require("pino-http");
 
+const fs = require('fs');
+const swaggerUi = require('swagger-ui-express');
+const YAML = require('yaml');
+const path = require('path');
+
+const file = fs.readFileSync(path.join(process.cwd(), 'docs/openapi.yaml'), 'utf8');
+const swaggerDocument = YAML.parse(file);
 
 const contactsRouter = require("./routers/contacts");
 const authRouter = require("./routers/auth");//register,login,refresh,logout işlemleri için router
@@ -21,6 +28,9 @@ function setupServer() {
     // router
     app.use('/contacts', contactsRouter);
     app.use('/auth', authRouter); 
+
+    //swagger
+    app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));//Artık yukarıdaki swaggerDocument’i kullanıyoruz
 
     // 404 ve error handler
     app.use(notFoundHandler);

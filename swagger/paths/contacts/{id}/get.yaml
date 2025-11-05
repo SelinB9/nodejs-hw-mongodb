@@ -1,26 +1,27 @@
-tags: -Contacts
-summary: Get contact by id
+tags:
+  - Contacts
+summary: Get contact by ID
 operationId: getContactById
-description: Retrieve a single contact by its unique ID.(Tek bir kişiyi benzersiz kimliğine göre alın.)
-security: -bearerAuth:[]
-parameter:
-  -name: contactId
-  in: path
-  required: true
-  description: The ID of the contact to retrieve.(Alınacak kişinin kimliği.)
-  schema: type:string
+description: Retrieve a single contact by its unique ID. (Tek bir kişiyi benzersiz kimliğine göre alın.)
+security:
+  - bearerAuth: []
+parameters:
+  - name: contactId
+    in: path
+    required: true
+    description: The ID of the contact to retrieve. (Alınacak kişinin kimliği.)
+    schema:
+      type: string
 responses:
-"200":
-  description: Contact found succesfully.
-  content:
-    application/json:
-      schema:
-        $ref: ../../../components.contact.yaml
-"404":
-  description:
-    Contact not found.
-
-    #GET /contacts/:contactId rotası için belgeleri ilgili dosyaya ekleyin. İçeriğinde şunlar olmalıdır:
+  "200":
+    description: Contact found successfully.
+    content:
+      application/json:
+        schema:
+          $ref: ../../../components/contact.yaml
+  "404":
+    description: Contact not found.
+#GET /contacts/:contactId rotası için belgeleri ilgili dosyaya ekleyin. İçeriğinde şunlar olmalıdır:
 #1)tags — Bu uç noktanın ait olduğu etiket (örneğin, Contacts).uç nokta ne yani endpoint,endpoint ne apı url'i ,apı urlleri ne get.post.push... Contacts ne apının http yolu rotası
 #2)summary — uç noktanın kısa açıklaması
 #3)operationId — benzersiz işlem kimliği

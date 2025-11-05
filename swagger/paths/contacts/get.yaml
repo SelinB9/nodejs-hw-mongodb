@@ -1,0 +1,27 @@
+tags:
+  - Contacts
+summary: Get all contacts
+operationId: getAllContacts
+description: Retrieve a list of all contacts for the authenticated user.
+security:
+  - bearerAuth: []
+parameters:
+  - name: page
+    in: query
+    schema:
+      type: integer
+    description: Page number for pagination
+  - name: limit
+    in: query
+    schema:
+      type: integer
+    description: Number of items per page
+responses:
+  "200":
+    description: List of contacts returned successfully.
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            $ref: ../../components/contact.yaml

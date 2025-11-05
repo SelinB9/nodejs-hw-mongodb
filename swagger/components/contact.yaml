@@ -1,0 +1,43 @@
+type: object
+properties:
+  _id:
+    type: string
+    example: "671e9e80a8c9b2f8b0fce451"
+  name:
+    type: string
+    example: "Selin Bekar"
+  phoneNumber:
+    type: string
+    example: "+905555555555"
+  email:
+    type: string
+    example: "selin@example.com"
+  isFavourite:
+    type: boolean
+    example: false
+  contactType:
+    type: string
+    enum: [work, home, personal]
+    example: "personal"
+  userId:
+    type: string
+    description: "The ID of the user who owns this contact"
+    example: "671e9e80a8c9b2f8b0fce123"
+  photo:
+    type: string
+    nullable: true
+    example: "https://res.cloudinary.com/demo/image/upload/sample.jpg"
+  createdAt:
+    type: string
+    format: date-time
+  updatedAt:
+    type: string
+    format: date-time
+required:
+  - name
+  - phoneNumber
+  - email
+  - contactType
+  - userId
+#http://localhost:3000/api-docs ile Swagger arayüzünü, tarayıcıda açman kafi
+#ve npm run preview-docs komutu ile ReDoc arayüzünü görebilirsin.
